@@ -22,7 +22,7 @@
 - [x] Validar instalación limpia y dependencias en Linux; revisar los instaladores y la lógica experimental de Termux.
 - [ ] Completar pruebas reales de instalación en Windows y Termux.
 - [x] Integrar las mejoras de seguridad e instalación en `develop` y ejecutar 51 pruebas conjuntas.
-- [ ] Confirmar la primera ejecución de validación automática de GitHub Actions.
+- [x] Confirmar la primera ejecución de GitHub Actions en Linux y Windows (ambas sin fallos).
 - [ ] Probar funciones en una cuenta y una instalación independientes.
 - [ ] Resolver Instagram (las pruebas sin autenticación y con varios extractores fallaron).
 - [ ] Configurar y probar la IA local con LM Studio.

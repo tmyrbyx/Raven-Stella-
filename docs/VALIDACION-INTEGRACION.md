@@ -22,13 +22,24 @@ Se recuperaron los 106 archivos resultantes de la integración. Sus hashes coinc
 
 El flujo de GitHub Actions se configura para las propuestas dirigidas a develop o main y los cambios enviados a develop. Está diseñado para ejecutar las comprobaciones en Linux y Windows, sin iniciar el bot, sin claves de proveedores, sin publicar artefactos y con permiso de lectura del código. Las acciones externas se fijan a commits concretos de sus versiones v6. Cada trabajo tiene un límite de diez minutos y se cancelan ejecuciones previas del mismo ref si llega una nueva.
 
-Las pruebas de instalación simuladas mediante Bash se omiten en Windows; las demás siguen ejecutándose. El menú de instalación Windows se revisa estáticamente. Que el flujo exista no demuestra que ya se haya ejecutado en GitHub: consulta Actions y comprueba sus resultados. Las ejecuciones usan la cuota de GitHub Actions del repositorio. No hay ejecuciones programadas ni publicaciones automáticas.
+Las pruebas de instalación simuladas mediante Bash se omiten en Windows; las demás siguen ejecutándose. El menú de instalación Windows se revisa estáticamente. La primera ejecución fue confirmada mediante los resultados de GitHub Actions. Las ejecuciones usan la cuota de GitHub Actions del repositorio. No hay ejecuciones programadas ni publicaciones automáticas.
 
 ## Pendientes
 
-- Validar la primera ejecución de GitHub Actions y resolver avisos.
+- Revisar los avisos de dependencias y mantener la validación automática.
 - Revisar y comparar el código actualizado de la laptop, sin sesiones.
 - Probar el arranque y las funciones con una instalación independiente en Windows y Termux.
 - Probar Instagram y LM Studio por separado y completar la revisión previa a publicación.
 
 La rama main y la instalación personal permanecen intactas.
+
+## Primera ejecución de CI confirmada
+
+[Resultados de la ejecución](https://github.com/tmyrbyx/Raven-Stella-/actions/runs/52636302838) — commit `9db078d56ba6df41fa5403f256944ef43b689ce4`.
+
+| Entorno | Instalación | Sintaxis | Pruebas | Auditoría de patrones |
+|---|---:|---:|---|---|
+| Linux | 135 paquetes | 71/71 | 51 aprobadas, 0 fallos | 108 archivos, 0 alertas |
+| Windows | 134 paquetes | 71/71 | 49 aprobadas, 0 fallos, 2 omitidas por requerir Bash | 108 archivos, 0 alertas |
+
+Ambos trabajos terminaron con éxito. Se registran los resultados en un commit exclusivamente documental, sin volver a consumir minutos de CI. No se ejecutó el cliente real de WhatsApp ni el menú CMD interactivo.
