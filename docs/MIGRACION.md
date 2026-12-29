@@ -14,8 +14,10 @@
 - [x] Creación del nuevo repositorio privado.
 - [x] Primera protección de archivos locales con `.gitignore`.
 - [ ] Confirmar arranque automático después de reiniciar Windows sin iniciar sesión (la ejecución manual de la tarea ya funcionó).
-- [ ] Obtener la versión pública anterior o una copia actual del código de producción, sin datos.
-- [ ] Revisar el código y eliminar cualquier credencial fija o información personal.
+- [x] Recuperar la versión pública anterior en `develop` (1.0.0-beta.8).
+- [ ] Obtener una copia actual del código de producción, sin datos.
+- [x] Revisión preliminar de patrones de secretos y sintaxis de la base pública.
+- [ ] Completar revisión de seguridad y privacidad antes de publicar.
 - [ ] Comparar las correcciones recientes con la base importada.
 - [ ] Revisar las dependencias e instaladores para Windows, Linux y Termux.
 - [ ] Probar funciones y regresiones; registrar los resultados.
@@ -31,3 +33,5 @@
 - Comprobar sintaxis, instalación limpia y funcionamiento antes de integrar cambios a `main`.
 - No publicar ni modificar la instalación personal durante las pruebas. La publicación requiere revisión y aprobación del responsable del proyecto.
 - Registrar los cambios y las pruebas con cada versión.
+
+Consulta [la auditoría inicial](AUDITORIA-INICIAL.md) para conocer la procedencia y las limitaciones de la base recuperada.

@@ -2,7 +2,7 @@
 
 Sistema independiente para WhatsApp, con herramientas multimedia, administración de comunidades e inteligencia artificial.
 
-> **Estado:** migración y reorganización. Este repositorio todavía no contiene una versión instalable del bot.
+> **Estado:** base pública histórica recuperada en `develop` (1.0.0-beta.8). No es todavía una versión validada para instalar o publicar. El bot personal permanece independiente.
 
 ## Desarrollo
 
@@ -19,3 +19,10 @@ Cada instalación debe emplear su propia sesión de WhatsApp y sus propias crede
 ## Autor
 
 Tomy — RAVEN STELLA.
+
+## Base recuperada
+
+- [Auditoría inicial](docs/AUDITORIA-INICIAL.md)
+- [README histórico de la base pública](docs/README-BASE-PUBLICA.md)
+
+No ejecutes el instalador ni el actualizador de esta base hasta revisar las referencias al repositorio anterior y completar las pruebas.
