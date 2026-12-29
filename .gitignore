@@ -1,0 +1,44 @@
+# Dependencias y entornos locales
+node_modules/
+.venv/
+.venv-*/
+venv/
+__pycache__/
+*.py[cod]
+
+# Credenciales, sesiones y datos privados
+.env
+.env.*
+!.env.example
+session/
+sessions/
+auth_info_baileys/
+creds.json
+cookies.txt
+*.cookies.txt
+*.pem
+*.key
+*.p12
+*.pfx
+/data/
+
+# Archivos temporales y ejecución
+.eve-restart
+tmp/
+temp/
+logs/
+*.log
+*.tmp
+*.part
+*.bak
+*.backup
+*.zip
+*.7z
+*.rar
+coverage/
+.DS_Store
+Thumbs.db
+
+# Copias locales de trabajo y diagnósticos
+/index2.js
+/bing-tiktok.html
