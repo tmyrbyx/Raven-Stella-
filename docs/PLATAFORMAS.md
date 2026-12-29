@@ -32,12 +32,13 @@ Asegúrate de que Node es 24 o superior (recomendamos 24 LTS). Si WinGet no est�
 
 Puedes extraer el [ZIP de la rama main](https://github.com/ravenstella/Raven-Stella/archive/refs/heads/main.zip) y abrir `INSTALAR.cmd`. El menú ofrece requisitos, instalación, configuración y diagnóstico. Después utiliza `INICIAR.cmd`.
 
-Si Windows bloquea un archivo CMD descargado o prefieres la terminal, **no desactives Control inteligente de aplicaciones ni otras protecciones**. Abre una terminal en la carpeta extraída y ejecuta `npm run panel`; elige instalar, configurar e iniciar. También puedes ejecutar `npm ci`, `npm run setup`, `npm run doctor` y `npm start` por separado. Si aún no has descargado el proyecto, puedes obtenerlo con Git:
+Si Windows bloquea un archivo CMD descargado o prefieres la terminal, **no desactives Control inteligente de aplicaciones ni otras protecciones**. Abre una terminal en la carpeta extraída y ejecuta `npm run panel`; elige instalar, configurar e iniciar. También puedes ejecutar `npm ci`, `npm test`, `npm run setup`, `npm run doctor` y `npm start` por separado. Si aún no has descargado el proyecto, puedes obtenerlo con Git:
 
 ```cmd
 git clone https://github.com/ravenstella/Raven-Stella.git
 cd Raven-Stella
 npm ci
+npm test
 npm run setup
 npm run doctor
 npm start
@@ -123,7 +124,7 @@ cd Raven-Stella
 bash install.sh
 ```
 
-Node debe ser 24 o superior. Si falta una herramienta, comprueba los paquetes disponibles de Termux. Instala dentro de la carpeta privada de Termux, no en almacenamiento compartido. La opción 2 avisa que la instalación npm puede fallar por componentes nativos. Si falla, no fuerces binarios de otra plataforma ni omitas los errores: el soporte está pendiente.
+Node debe ser 24 o superior. Si falta una herramienta, comprueba los paquetes disponibles de Termux. Instala dentro de la carpeta privada de Termux, no en almacenamiento compartido. La opción 2 instala con `npm ci` y exige que pasen las pruebas locales, sin actualizar paquetes del sistema, introducir dependencias fuera del lockfile ni instalar paquetes Python globalmente. Si falla, no fuerces binarios de otra plataforma ni omitas los errores: el soporte está pendiente. Para multimedia intenta la opción 3, que utiliza el entorno aislado `.venv`.
 
 Sharp, SQLite y Playwright necesitan pruebas específicas de Android; la opción Chromium no se ofrece en Termux. Puedes elegir la vinculación por código (experimental) en una terminal interactiva; no necesita mostrar un QR en otra pantalla. La opción aún requiere prueba real en Android y WhatsApp. Android también puede detener procesos en segundo plano.
 
@@ -148,4 +149,8 @@ IA: necesitas LM Studio con un modelo cargado y una URL accesible, o credenciale
 
 `npm run doctor` comprueba dependencias sin conectar WhatsApp. El diagnóstico del asistente activa .venv. Los requisitos **FALTA** deben resolverse; los **OPCIONAL** dependen de lo que quieras usar. Que aparezca Chromium detectado no garantiza que su proceso funcione.
 
-Detén Raven con Ctrl+C antes de actualizar. Si clonaste, comprueba `git status`, usa `git pull --ff-only` y vuelve a instalar dependencias. Si usaste ZIP, descarga la actualización en una carpeta nueva. Respalda .env, session y data en privado. No envíes QR, sesiones ni claves a nadie.
+Detén Raven con Ctrl+C antes de actualizar. Si clonaste, comprueba `git status`, usa `npm run update` para aplicar las comprobaciones del actualizador oficial. Si usaste ZIP, descarga la actualización en una carpeta nueva. Respalda .env, session y data en privado. No envíes QR, sesiones ni claves a nadie.
+
+## Validación antes de iniciar
+
+Los instaladores guiados y el panel ejecutan `npm test` después de `npm ci`. Las pruebas usan datos sintéticos y no crean una conexión a WhatsApp. Si fallan, revisa el error antes de continuar. Una prueba aprobada no certifica la conexión real ni las funciones multimedia completas.

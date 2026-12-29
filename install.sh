@@ -31,8 +31,13 @@ Termux (Android). Descarga oficial:
 https://github.com/termux/termux-app/releases/latest
 
 Trabaja en HOME, no en /sdcard.
-La opcion 2 instala los requisitos y dependencias.
-Playwright no esta validado en Android.
+Instala los requisitos manualmente, revisando lo que se instala:
+  pkg update
+  pkg install git nodejs-lts python ffmpeg
+  node -v
+  npm -v
+Luego usa la opcion 2 para instalar las dependencias de Raven.
+No se garantiza Sharp ni Playwright en Android.
 TXT
   elif [[ "$platform" == linux ]]; then
     cat <<'TXT'
@@ -58,12 +63,8 @@ TXT
 }
 install_raven() {
   if [[ "$platform" == termux ]]; then
-    echo "Se actualizaran los paquetes de Termux y se instalaran los requisitos."
-    if [[ ! -t 0 ]]; then echo "Usa una terminal interactiva para confirmar."; return 1; fi
-    read -r -p "Continuar con la prueba? [s/N] " reply
-    [[ "$reply" == s || "$reply" == S ]] || return 1
-    pkg update && pkg upgrade -y && pkg install -y git nodejs-lts python ffmpeg || return 1
-    ffmpeg -version >/dev/null || return 1
+    echo "Termux experimental: instala los requisitos manualmente con --requisitos."
+    echo "No se actualizan paquetes del sistema ni se instala Python globalmente."
   fi
   require_node || return 1
   if [[ "$platform" == other ]]; then echo "Esta plataforma aun no fue validada."; return 1; fi
@@ -73,13 +74,9 @@ install_raven() {
   fi
   echo "Deten cualquier instancia de esta carpeta antes de instalar."
   npm ci || { echo "Fallo npm ci. Revisa el error y los requisitos."; return 1; }
-  if [[ "$platform" == termux ]]; then
-    npm install --no-save --package-lock=false @img/sharp-wasm32 || return 1
-    python3 -m pip install -U yt-dlp || return 1
-    python3 -m yt_dlp --version || return 1
-    node --test tests/dependencias.test.mjs || return 1
-  fi
-  echo "Dependencias listas. Ejecuta bash install.sh --configurar."
+  echo "Comprobando dependencias y funciones locales sin conectar WhatsApp..."
+  npm test || { echo "Las pruebas fallaron. No se confirma una instalacion valida."; return 1; }
+  echo "Dependencias listas y pruebas locales aprobadas. Ejecuta bash install.sh --configurar."
 }
 install_media() {
   command -v python3 >/dev/null || { echo "Falta Python 3; consulta --requisitos."; return 1; }
@@ -108,8 +105,7 @@ update_help() {
 Deten Raven con Ctrl+C.
 Si clonaste con Git, revisa cambios y ejecuta:
   git status
-  git pull --ff-only
-  bash install.sh --instalar
+  npm run update
 Si usaste ZIP, descarga la nueva version en otra carpeta.
 Respalda .env, session y data en privado. No los publiques.
 TXT
