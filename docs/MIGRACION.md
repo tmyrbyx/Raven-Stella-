@@ -19,8 +19,11 @@
 - [x] Revisión preliminar de patrones de secretos y sintaxis de la base pública.
 - [ ] Completar revisión de seguridad y privacidad antes de publicar.
 - [ ] Comparar las correcciones recientes con la base importada.
-- [ ] Revisar las dependencias e instaladores para Windows, Linux y Termux.
-- [ ] Probar funciones y regresiones; registrar los resultados.
+- [x] Validar instalación limpia y dependencias en Linux; revisar los instaladores y la lógica experimental de Termux.
+- [ ] Completar pruebas reales de instalación en Windows y Termux.
+- [x] Integrar las mejoras de seguridad e instalación en `develop` y ejecutar 51 pruebas conjuntas.
+- [ ] Confirmar la primera ejecución de validación automática de GitHub Actions.
+- [ ] Probar funciones en una cuenta y una instalación independientes.
 - [ ] Resolver Instagram (las pruebas sin autenticación y con varios extractores fallaron).
 - [ ] Configurar y probar la IA local con LM Studio.
 - [ ] Preparar una versión pública y sus notas de publicación.
@@ -35,3 +38,5 @@
 - Registrar los cambios y las pruebas con cada versión.
 
 Consulta [la auditoría inicial](AUDITORIA-INICIAL.md) para conocer la procedencia y las limitaciones de la base recuperada.
+
+Consulta [la validación de integración](VALIDACION-INTEGRACION.md) para conocer el resultado conjunto.
