@@ -9,9 +9,35 @@ const official=new Set([
   'https://github.com/ravenstella/Raven-Stella',
   'git@github.com:ravenstella/Raven-Stella.git'
 ]);
+// Los nombres de Git usan /, incluso en Windows. No se confía en el .gitignore remoto.
+const directorioLocal=/^(?:\.git|session(?:s)?|auth|auth_info_baileys|data|logs?|backups?|cache|downloads|tmp|temp|node_modules|\.venv.*|venv|\.private.*)$/i;
+const archivoLocal=/^(?:\.env(?:\..*)?|\.envrc|\.npmrc|\.eve-restart|credentials\.json|creds\.json|secrets\.json|cookies\.txt|stats-export-.*\.json)$|\.cookies\.txt$|\.(?:pem|key|p12|pfx|log|bak|backup|tmp|part|ytdl|session|zip|7z|rar|sqlite[^/]*|db(?:-.*)?)$/i;
+const dispositivoWindows=/^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i;
 export function verificarArchivosActualizacion(archivos){
-  const reservados=/^(?:session|auth|auth_info_baileys|data|logs?|backups|cache|downloads|tmp|temp|node_modules|\.venv[^/]*|venv)(?:\/|$)/i;
-  return !archivos.some(p=>reservados.test(p)||(/^\.env(?:\.|$)/i.test(p)&&p!=='.env.example')||/^(?:\.npmrc|cookies\.txt|creds\.json|credentials\.json|secrets\.json)$/i.test(p));
+  if(!Array.isArray(archivos)||!archivos.length)return false;
+  const vistos=new Set();
+  for(const archivo of archivos){
+    if(typeof archivo!=='string'||!archivo||/[\x00-\x1f\x7f\\:*?"<>|]/.test(archivo))return false;
+    const partes=archivo.split('/');
+    if(partes.some(p=>!p||p==='.'||p==='..'||/[. ]$/.test(p)||dispositivoWindows.test(p)||directorioLocal.test(p)))return false;
+    if(archivo!=='.env.example'&&partes.some(p=>archivoLocal.test(p)))return false;
+    if(/^(?:index2\.js|bing-tiktok\.html)$/i.test(archivo))return false;
+    const normal=archivo.toLowerCase();
+    if(vistos.has(normal))return false;
+    vistos.add(normal);
+  }
+  return true;
+}
+// Solo archivos regulares; una actualización nunca incorpora enlaces o submódulos.
+export function verificarArbolActualizacion(arbol){
+  if(typeof arbol!=='string'||!arbol.endsWith('\0'))return false;
+  const archivos=[];
+  for(const entrada of arbol.slice(0,-1).split('\0')){
+    const m=/^100(?:644|755) blob (?:[0-9a-f]{40}|[0-9a-f]{64})\t([\s\S]+)$/.exec(entrada);
+    if(!m)return false;
+    archivos.push(m[1]);
+  }
+  return verificarArchivosActualizacion(archivos);
 }
 export function verificarRepositorio({origen,branch,limpio,raiz}){
   return limpio&&branch==='main'&&official.has(origen)&&resolve(raiz)===resolve(root);
@@ -35,8 +61,8 @@ async function main(){
   if(respuesta!=='s'){console.log('Actualización cancelada.');return}
   git(['fetch','--no-tags','origin','refs/heads/main'],false);
   const destino=git(['rev-parse','FETCH_HEAD']);
-  const archivos=git(['ls-tree','-r','--name-only','-z',destino]).split('\0').filter(Boolean);
-  if(!verificarArchivosActualizacion(archivos))throw Error('La versión remota contiene rutas reservadas para datos locales. Se canceló.');
+  const arbol=git(['ls-tree','-r','-z','--full-tree',destino]);
+  if(!verificarArbolActualizacion(arbol))throw Error('La versión remota contiene rutas o tipos de archivo no permitidos. Se canceló.');
   git(['merge-base','--is-ancestor','HEAD',destino]);
   if(git(['status','--porcelain','--untracked-files=all']))throw Error('El código cambió durante la comprobación. Se canceló.');
   git(['merge','--ff-only','--no-overwrite-ignore',destino],false);
