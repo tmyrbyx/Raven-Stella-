@@ -38,7 +38,9 @@ if(!npm||!process.stdin.isTTY){
     if(op==='0')break;
     if(op==='1')console.log(requirementsText(plataforma));
     else if(op==='2'){
-      if(await preguntar('Detén Raven antes de instalar. ¿Continuar con npm ci? [s/N] ')==='s')ejecutar(['ci']);
+      if(await preguntar('Detén Raven antes de instalar. ¿Continuar con npm ci y pruebas locales? [s/N] ')==='s'){
+        if(ejecutar(['ci']))ejecutar(['test']);
+      }
     }else if(op==='3')ejecutar(['run','owner']);
     else if(op==='4'){
       if(!existsSync(join(root,'node_modules','@whiskeysockets','baileys','package.json')))console.log('Primero instala dependencias (opción 2).');

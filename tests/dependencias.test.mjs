@@ -25,3 +25,10 @@ test('el mundo virtual inicia SQLite en memoria, sin datos reales',()=>{
  assert.equal(typeof world.handle,'function');
  assert.equal(typeof world.enabled(),'boolean');
 });
+
+test('SDK de Cerebras y Playwright se importan sin llamadas de red ni iniciar Chromium',async()=>{
+  const cerebras=await import('@cerebras/cerebras_cloud_sdk');
+  const playwright=await import('playwright');
+  assert.equal(typeof cerebras.default,'function');
+  assert.equal(typeof playwright.chromium.launch,'function');
+});

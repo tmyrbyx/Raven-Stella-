@@ -71,7 +71,10 @@ choice /c SN /n /m "El bot esta detenido? [S/N] "
 if errorlevel 2 goto :back
 call npm.cmd ci
 if errorlevel 1 goto :failed
-echo Dependencias de Raven instaladas. Configura OWNER en la opcion 5.
+echo Comprobando dependencias y funciones locales sin conectar WhatsApp...
+call npm.cmd test
+if errorlevel 1 goto :failed
+echo Dependencias instaladas y pruebas locales aprobadas. Configura OWNER en la opcion 5.
 goto :back
 
 :media
@@ -125,8 +128,7 @@ goto :back
 echo.
 echo Deten Raven con Ctrl+C. Si clonaste el repositorio, usa:
 echo git status
-echo git pull --ff-only
-echo npm ci
+echo npm run update
 echo.
 echo Si descargaste un ZIP, descarga la nueva version en otra carpeta.
 echo No borres ni publiques .env, session o data. Conserva una copia privada.
