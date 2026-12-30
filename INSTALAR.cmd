@@ -9,22 +9,24 @@ echo =========================================
 echo          RAVEN STELLA MD - WINDOWS
 echo =========================================
 echo [1] Requisitos del sistema
-echo [2] Instalar dependencias de Raven
+echo [2] Instalacion guiada (recomendada)
 echo [3] Instalar herramientas multimedia
 echo [4] Instalar Chromium opcional
 echo [5] Configurar OWNER y diagnosticar
 echo [6] Iniciar Raven
 echo [7] Como actualizar
+echo [8] Instalar solo dependencias (manual)
 echo [0] Salir
 echo.
-choice /c 12345670 /n /m "Elige una opcion: "
-if errorlevel 8 goto :exit
+choice /c 123456780 /n /m "Elige una opcion: "
+if errorlevel 9 goto :exit
+if errorlevel 8 goto :install
 if errorlevel 7 goto :update
 if errorlevel 6 goto :start
 if errorlevel 5 goto :setup
 if errorlevel 4 goto :browser
 if errorlevel 3 goto :media
-if errorlevel 2 goto :install
+if errorlevel 2 goto :guided
 if errorlevel 1 goto :requirements
 goto :exit
 
@@ -62,6 +64,13 @@ goto :back
 winget install --id "%~1" --exact
 if errorlevel 1 echo No se pudo completar %~1. Revisa el mensaje de WinGet.
 exit /b 0
+
+:guided
+call :node_version
+if errorlevel 1 goto :missing_node
+call npm.cmd run instalar
+if errorlevel 1 goto :failed
+goto :back
 
 :install
 call :node_version

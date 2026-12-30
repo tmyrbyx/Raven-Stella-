@@ -97,6 +97,7 @@ install_browser() {
   [[ -f node_modules/playwright/package.json ]] || { echo "Instala Raven primero."; return 1; }
   npm exec -- playwright install chromium
 }
+guided() { require_node || return 1; npm run instalar -- "$@"; }
 configure() { require_node || return 1; npm run setup; }
 diagnose() { require_node || return 1; activate_venv; npm run doctor; }
 start_raven() { bash iniciar.sh; }
@@ -114,6 +115,7 @@ help_text() {
   cat <<'TXT'
 bash install.sh                Menu interactivo
 bash install.sh --requisitos   Mostrar comandos de paquetes del sistema
+bash install.sh --guiado       Elegir perfil de instalacion
 bash install.sh --instalar     Instalar dependencias npm
 bash install.sh --multimedia   Instalar herramientas Python en .venv
 bash install.sh --navegador    Instalar Chromium opcional (Linux)
@@ -124,6 +126,7 @@ TXT
 }
 case "${1:-}" in
   --requisitos) requirements; exit $? ;;
+  --guiado) shift; guided "$@"; exit $? ;;
   --instalar) install_raven; exit $? ;;
   --multimedia) install_media; exit $? ;;
   --navegador) install_browser; exit $? ;;
@@ -139,18 +142,20 @@ while true; do
   printf '\n=========================================\n RAVEN STELLA MD - %s\n=========================================\n' "$platform"
   cat <<'TXT'
 [1] Requisitos del sistema
-[2] Instalar dependencias de Raven
+[2] Instalacion guiada (recomendada)
 [3] Instalar herramientas multimedia
 [4] Instalar Chromium opcional (Linux)
 [5] Configurar OWNER y diagnosticar
 [6] Iniciar Raven
 [7] Como actualizar
+[8] Instalar solo dependencias (manual)
 [0] Salir
 TXT
   read -r -p "Elige una opcion: " option || exit 0
   case "$option" in
     1) requirements ;;
-    2) install_raven || echo "Instalacion no completada." ;;
+    2) guided || echo "Instalacion no completada." ;;
+    8) install_raven || echo "Instalacion no completada." ;;
     3) install_media || echo "Multimedia no instalada." ;;
     4) install_browser || echo "Navegador no instalado." ;;
     5) configure && diagnose || echo "Revisa los requisitos pendientes." ;;

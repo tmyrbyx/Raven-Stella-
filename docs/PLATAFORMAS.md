@@ -2,6 +2,26 @@
 
 Raven necesita **Node.js 24 o superior y npm** para conectarse. Git permite clonar y actualizar. Python 3.11+ (se recomienda 3.12), FFmpeg, FFprobe, Chromium y proveedores de IA amplían las funciones, pero no todos son necesarios para arrancar.
 
+## Instalación guiada por perfiles
+
+Después de comprobar los requisitos de tu sistema, abre `INSTALAR.cmd` (Windows), `bash install.sh` (Linux/Termux) o `npm run panel`. Selecciona la opción **2 — Instalación guiada**.
+
+| Perfil | Incluye |
+| --- | --- |
+| Básica | Dependencias Node desde el lockfile, sintaxis y pruebas locales. |
+| Multimedia (recomendada) | Básica + entorno Python .venv, yt-dlp, gallery-dl y comprobaciones de FFmpeg/FFprobe. |
+| Completa | Multimedia + Chromium y prueba de arranque local del navegador. La IA y la edición avanzada se configuran por separado. |
+
+El asistente verifica primero los requisitos; si falta una herramienta, detiene la instalación y explica cómo conseguirla. No instala paquetes globalmente, no usa sudo, no modifica tu sesión ni vincula WhatsApp. En Windows la opción 1 puede ofrecer WinGet previo consentimiento. En Linux y Termux los requisitos del sistema se instalan manualmente.
+
+```bash
+npm run instalar
+```
+
+Para ver las etapas sin instalar nada: `npm run instalar -- --plan multimedia`. Para automatizar en una instalación detenida, `npm run instalar -- --perfil multimedia --si`. La opción completa no está disponible en Termux.
+
+Después, configura tu propio OWNER, ejecuta el diagnóstico e inicia Raven. El asistente no descarga modelos de IA automáticamente, ni instala paquetes avanzados de edición sin que los elijas. Las comprobaciones no certifican los servicios externos o una conexión real de WhatsApp.
+
 ## Windows
 
 ### Instalar requisitos con WinGet
@@ -30,9 +50,9 @@ Asegúrate de que Node es 24 o superior (recomendamos 24 LTS). Si WinGet no est�
 
 ### Descargar y ejecutar
 
-Puedes extraer el [ZIP de la rama main](https://github.com/ravenstella/Raven-Stella/archive/refs/heads/main.zip) y abrir `INSTALAR.cmd`. El menú ofrece requisitos, instalación, configuración y diagnóstico. Después utiliza `INICIAR.cmd`.
+Puedes extraer el [ZIP de una versión publicada](https://github.com/tmyrbyx/Raven-Stella-/releases) y abrir `INSTALAR.cmd`. El menú ofrece requisitos, instalación por perfiles, configuración y diagnóstico. Si aún no hay versiones en Releases, espera la publicación de la beta. Después utiliza `INICIAR.cmd`.
 
-Si Windows bloquea un archivo CMD descargado o prefieres la terminal, **no desactives Control inteligente de aplicaciones ni otras protecciones**. Abre una terminal en la carpeta extraída y ejecuta `npm run panel`; elige instalar, configurar e iniciar. También puedes ejecutar `npm ci`, `npm test`, `npm run setup`, `npm run doctor` y `npm start` por separado. Si aún no has descargado el proyecto, puedes obtenerlo con Git:
+Si Windows bloquea un archivo CMD descargado o prefieres la terminal, **no desactives Control inteligente de aplicaciones ni otras protecciones**. Abre una terminal en la carpeta extraída y ejecuta `npm run panel`; elige instalación guiada, configurar e iniciar. También puedes ejecutar `npm ci`, `npm test`, `npm run setup`, `npm run doctor` y `npm start` por separado. Si aún no has descargado el proyecto, puedes obtenerlo con Git:
 
 ```cmd
 git clone https://github.com/ravenstella/Raven-Stella.git
@@ -124,7 +144,7 @@ cd Raven-Stella
 bash install.sh
 ```
 
-Node debe ser 24 o superior. Si falta una herramienta, comprueba los paquetes disponibles de Termux. Instala dentro de la carpeta privada de Termux, no en almacenamiento compartido. La opción 2 instala con `npm ci` y exige que pasen las pruebas locales, sin actualizar paquetes del sistema, introducir dependencias fuera del lockfile ni instalar paquetes Python globalmente. Si falla, no fuerces binarios de otra plataforma ni omitas los errores: el soporte está pendiente. Para multimedia intenta la opción 3, que utiliza el entorno aislado `.venv`.
+Node debe ser 24 o superior. Si falta una herramienta, comprueba los paquetes disponibles de Termux. Instala dentro de la carpeta privada de Termux, no en almacenamiento compartido. La opción 2 instala el perfil elegido con `npm ci` y exige que pasen las pruebas locales, sin actualizar paquetes del sistema, introducir dependencias fuera del lockfile ni instalar paquetes Python globalmente. Si falla, no fuerces binarios de otra plataforma ni omitas los errores: el soporte está pendiente. Para multimedia intenta la opción 3, que utiliza el entorno aislado `.venv`.
 
 Sharp, SQLite y Playwright necesitan pruebas específicas de Android; la opción Chromium no se ofrece en Termux. Puedes elegir la vinculación por código (experimental) en una terminal interactiva; no necesita mostrar un QR en otra pantalla. La opción aún requiere prueba real en Android y WhatsApp. Android también puede detener procesos en segundo plano.
 
@@ -141,7 +161,7 @@ El editor cuenta con herramientas adicionales que pueden exigir descarga de mode
 
 Para OCR, en Ubuntu/Debian: `sudo apt install tesseract-ocr tesseract-ocr-spa tesseract-ocr-eng`. En Windows: `winget install --id UB-Mannheim.TesseractOCR -e`; agrega Tesseract a PATH e instala los idiomas español e inglés siguiendo [su documentación](https://tesseract-ocr.github.io/). Comprueba `tesseract --list-langs` (debe mostrar spa y eng para ambos idiomas).
 
-En Windows, usa `.venv\Scripts\python.exe -m pip install faster-whisper`, `.venv\Scripts\python.exe -m pip install "rembg[cpu]"` o `.venv\Scripts\python.exe -m pip install demucs soundfile`. En Linux usa `.venv/bin/python -m pip install` con el paquete correspondiente. Estas instalaciones avanzadas no se han validado en todos los sistemas; consulta `.editoradmin diagnostico` y `.menueditor`.
+En Windows, usa `.venv\Scripts\python.exe -m pip install faster-whisper`, `.venv\Scripts\python.exe -m pip install "rembg[cpu]"` o `.venv\Scripts\python.exe -m pip install demucs soundfile`. En Linux usa `.venv/bin/python -m pip install` con el paquete correspondiente. Estas instalaciones avanzadas no se han validado en todos los sistemas; consulta `.editoradmin diagnostico` y `.menueditor`. Raven utiliza primero el intérprete de su propio .venv; un .venv-rembg existente tiene prioridad solo para quitar fondos.
 
 IA: necesitas LM Studio con un modelo cargado y una URL accesible, o credenciales propias de un proveedor compatible. [Configuración de IA](CONFIGURACION.md). No hay claves preconfiguradas.
 

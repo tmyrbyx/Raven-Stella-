@@ -4,9 +4,11 @@
 
 Raven se ejecuta en tu equipo, no en el del creador. Necesitas internet, una cuenta de prueba WhatsApp que puedas vincular y **Node.js 24+ con npm**. No necesitas una cuenta de GitHub para descargar un repositorio público.
 
-- **Windows:** extrae el [ZIP del proyecto](https://github.com/ravenstella/Raven-Stella/archive/refs/heads/main.zip) y ejecuta `npm run panel` en una terminal dentro de la carpeta. Elige 2, 3 y 4 en ese orden. Para multimedia y navegador, consulta PLATAFORMAS.md.
-- **Linux/VPS:** [instala los requisitos](PLATAFORMAS.md#linux--vps-experimental), clona el repositorio y ejecuta `npm run panel`.
-- **Termux:** [lee las limitaciones](PLATAFORMAS.md#termux). Es experimental.
+- **Windows:** cuando se publique una versión instalable, descarga y extrae el ZIP desde [Versiones](https://github.com/tmyrbyx/Raven-Stella-/releases). Abre `INSTALAR.cmd`, comprueba requisitos en la opción 1 y elige instalación guiada en la opción 2. Después configura OWNER (opción 5) e inicia (opción 6).
+- **Linux/VPS:** [instala los requisitos](PLATAFORMAS.md#linux--vps-experimental), descomprime la versión o clona el repositorio y ejecuta `bash install.sh`. Selecciona la opción 2.
+- **Termux:** [lee las limitaciones](PLATAFORMAS.md#termux). Es experimental; utiliza la opción básica o multimedia en la carpeta privada de Termux.
+
+Si ya tienes Node.js 24+ y npm, puedes abrir el mismo selector con `npm run instalar`. El perfil no conecta WhatsApp ni carga datos de otra instalación. **No hay una versión pública instalable en main todavía: usa Releases cuando se publique la beta.**
 
 ## Vincular WhatsApp
 

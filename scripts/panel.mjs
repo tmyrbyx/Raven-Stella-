@@ -23,7 +23,7 @@ async function preguntar(texto){
   const rl=createInterface({input:process.stdin,output:process.stdout});
   try{return (await rl.question(texto)).trim().toLowerCase()}finally{rl.close()}
 }
-const menu=()=>console.log(`\n╭─ RAVEN STELLA MD · ${plataforma.toUpperCase()}\n│ [1] Requisitos del sistema\n│ [2] Instalar / reparar dependencias\n│ [3] Configurar o cambiar OWNER\n│ [4] Iniciar Raven\n│ [5] Diagnóstico\n│ [6] Actualizar (Git)\n│ [7] Multimedia e IA\n│ [0] Salir\n╰──────────────────────────────────`);
+const menu=()=>console.log(`\n╭─ RAVEN STELLA MD · ${plataforma.toUpperCase()}\n│ [1] Requisitos del sistema\n│ [2] Instalación guiada (recomendada)\n│ [3] Configurar OWNER\n│ [4] Iniciar Raven\n│ [5] Diagnóstico\n│ [6] Actualizar (Git)\n│ [7] Multimedia e IA\n│ [8] Instalar solo dependencias (manual)\n│ [0] Salir\n╰──────────────────────────────────`);
 if(!npm||!process.stdin.isTTY){
   console.error('Abre una terminal en Raven y ejecuta npm run panel.');
   process.exitCode=1;
@@ -37,11 +37,12 @@ if(!npm||!process.stdin.isTTY){
     const op=await preguntar('Opción: ');
     if(op==='0')break;
     if(op==='1')console.log(requirementsText(plataforma));
-    else if(op==='2'){
+    else if(op==='2')ejecutar(['run','instalar']);
+    else if(op==='8'){
       if(await preguntar('Detén Raven antes de instalar. ¿Continuar con npm ci y pruebas locales? [s/N] ')==='s'){
         if(ejecutar(['ci']))ejecutar(['test']);
       }
-    }else if(op==='3')ejecutar(['run','owner']);
+    }else if(op==='3'){ejecutar(['run','setup']);console.log('Para cambiar un OWNER existente: npm run owner.');}
     else if(op==='4'){
       if(!existsSync(join(root,'node_modules','@whiskeysockets','baileys','package.json')))console.log('Primero instala dependencias (opción 2).');
       else ejecutar(['start']);
