@@ -1,3 +1,4 @@
+import {seleccionarPython} from './scripts/python-runtime.mjs';
 import {comandoOwnerGlobal,destinoOwner,crearRutasOwner,respuestaOwnerEnOrigen} from './raven-core/owner-ruta.mjs'
 import makeWASocket,{
   useMultiFileAuthState,
@@ -100,7 +101,7 @@ async function mundoIA(sock,msg,jid,usuario,pregunta,raw=pregunta){
 
 const execFileAsync=
   promisify(execFile)
-const PYTHON_BIN=process.platform==='win32'?'py':'python3'
+const PYTHON_BIN=seleccionarPython()
 
 
 const NOMBRE_BOT=

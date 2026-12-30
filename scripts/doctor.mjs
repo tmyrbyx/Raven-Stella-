@@ -1,12 +1,14 @@
 import {spawnSync} from 'node:child_process';
 import {existsSync} from 'node:fs';
+import {seleccionarPython} from './python-runtime.mjs';
 import {cargarConfig,validarConfig} from './config.mjs';
 
 // The diagnostic must not connect to WhatsApp or reveal configuration values.
 const version=(cmd,args)=>spawnSync(cmd,args,{encoding:'utf8',timeout:5000,windowsHide:true,stdio:'pipe'}).status===0;
 const moduleOk=async name=>{try{await import(name);return true}catch{return false}};
-const py=process.platform==='win32'?'py':'python3';
-const pyModule=name=>version(py,['-c','import importlib.util,sys; sys.exit(0 if importlib.util.find_spec(sys.argv[1]) else 1)',name]);
+const py=seleccionarPython();
+const pyRembg=seleccionarPython({rembg:true});
+const pyModule=(name,bin=py)=>version(bin,['-c','import importlib.util,sys; sys.exit(0 if importlib.util.find_spec(sys.argv[1]) else 1)',name]);
 const termux=process.platform==='android'||Boolean(process.env.TERMUX_VERSION)||(process.env.PREFIX||'').includes('com.termux');
 const sharpOk=await (async()=>{try{
   const sharp=(await import('sharp')).default;
@@ -31,7 +33,7 @@ const rows=[
   ['FFprobe',version('ffprobe',['-version']),false,'Instala FFmpeg completo y asegúrate de que está en PATH.'],
   ['Tesseract (OCR)',version('tesseract',['--version']),false,'Consulta instalación de OCR en PLATAFORMAS.md.'],
   ['Faster Whisper (transcripción)',pyModule('faster_whisper'),false,'Instala faster-whisper en .venv si necesitas transcripción.'],
-  ['Rembg (eliminar fondo)',pyModule('rembg')&&pyModule('onnxruntime'),false,'Instala rembg[cpu] en .venv si necesitas quitar fondos.'],
+  ['Rembg (eliminar fondo)',pyModule('rembg',pyRembg)&&pyModule('onnxruntime',pyRembg),false,'Instala rembg[cpu] en .venv si necesitas quitar fondos.'],
   ['Demucs (separación de audio)',pyModule('demucs')&&pyModule('soundfile'),false,'Instala demucs y soundfile en .venv si necesitas separar audio.']
 ];
 try{const {DatabaseSync}=await import('node:sqlite');const db=new DatabaseSync(':memory:');db.exec('SELECT 1');db.close();rows.push(['SQLite',true,true,''])}
